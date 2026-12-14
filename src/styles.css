@@ -22,7 +22,8 @@ body { min-height: 100vh; }
 .month-label { font-size: 27px; font-weight: 700; fill: #111; letter-spacing: -1px; }
 .month-tick { stroke: #111; stroke-width: 7; stroke-linecap: square; }
 .division-tick { stroke: #333; stroke-width: 2.5; stroke-linecap: square; }
-.month-hand { stroke: #171717; stroke-width: 17; stroke-linecap: round; }
+.month-hand { stroke: #171717; stroke-width: 10; stroke-linecap: round; }
+.week-hand { stroke: #262626; stroke-width: 17; stroke-linecap: round; }
 .pivot-outer { fill: #171717; }
 .pivot-inner { fill: #b7b7b4; stroke: #777; stroke-width: 1; }
 @media (max-width: 520px) {
