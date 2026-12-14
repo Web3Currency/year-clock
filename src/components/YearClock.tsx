@@ -13,7 +13,10 @@ function handPoint(progress: number, length: number) {
 
 export function YearClock({ date }: Props) {
   const reading = useMemo(() => getCalendarReading(date), [date]);
-  const monthHand = handPoint(reading.monthProgress, 150);
+
+  // The short hand identifies the current month; the other hands resolve
+  // progressively finer positions inside that month's dial segment.
+  const monthHand = handPoint(reading.monthIndex / 12, 150);
   const weekHand = handPoint((reading.monthIndex + reading.weekProgress) / 12, 215);
   const dayHand = handPoint((reading.monthIndex + reading.dayProgress) / 12, 245);
 
@@ -24,8 +27,8 @@ export function YearClock({ date }: Props) {
       for (let day = 0; day < days; day++) {
         const angle = ((month + day / days) / 12) * 360 - 90;
         const point1 = polarPoint(CENTER, CENTER, RADIUS - 7, angle);
-        const isWeek = day % 7 === 0;
-        const point2 = polarPoint(CENTER, CENTER, RADIUS - (isWeek ? 31 : 18), angle);
+        const isWeek = day > 0 && day % 7 === 0;
+        const point2 = polarPoint(CENTER, CENTER, isWeek ? RADIUS - 31 : RADIUS - 18, angle);
         result.push(
           <line
             key={`${month}-${day}`}
