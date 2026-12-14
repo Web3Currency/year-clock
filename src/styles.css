@@ -21,6 +21,7 @@ body { min-height: 100vh; }
 .clock-face { fill: #fffefa; stroke: #c8c5be; stroke-width: 2; }
 .month-label { font-size: 27px; font-weight: 700; fill: #111; letter-spacing: -1px; }
 .month-tick { stroke: #111; stroke-width: 7; stroke-linecap: square; }
+.division-tick { stroke: #333; stroke-width: 2.5; stroke-linecap: square; }
 .month-hand { stroke: #171717; stroke-width: 17; stroke-linecap: round; }
 .pivot-outer { fill: #171717; }
 .pivot-inner { fill: #b7b7b4; stroke: #777; stroke-width: 1; }
