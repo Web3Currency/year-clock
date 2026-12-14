@@ -8,7 +8,7 @@ const CENTER = SIZE / 2;
 const RADIUS = 272;
 const WEEK_HAND_LENGTH = 150;
 const MONTH_HAND_LENGTH = WEEK_HAND_LENGTH * 0.6;
-const SECOND_HAND_LENGTH = 218;
+const HOUR_HAND_LENGTH = 218;
 const DIAL_MONTHS = ["DEC", "JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV"];
 
 function dialPosition(calendarMonthIndex: number) {
@@ -24,8 +24,14 @@ export function YearClock({ date }: Props) {
   const position = dialPosition(reading.monthIndex);
   const monthHand = handPoint(position / 12, MONTH_HAND_LENGTH);
   const weekHand = handPoint((position + reading.weekProgress) / 12, WEEK_HAND_LENGTH);
-  const secondsProgress = (date.getSeconds() + date.getMilliseconds() / 1000) / 60;
-  const secondsHand = handPoint(secondsProgress, SECOND_HAND_LENGTH);
+  // Map a 12-hour clock onto the 12 month positions, including minute and second progress.
+  const hourProgress = (
+    (date.getHours() % 12) +
+    date.getMinutes() / 60 +
+    date.getSeconds() / 3600 +
+    date.getMilliseconds() / 3_600_000
+  ) / 12;
+  const hourHand = handPoint(hourProgress, HOUR_HAND_LENGTH);
 
   const dialMarks = useMemo(() => {
     const marks = [];
@@ -113,9 +119,9 @@ export function YearClock({ date }: Props) {
       <line
         x1={CENTER}
         y1={CENTER}
-        x2={secondsHand.x}
-        y2={secondsHand.y}
-        className="seconds-hand"
+        x2={hourHand.x}
+        y2={hourHand.y}
+        className="hour-hand"
       />
       <circle cx={CENTER} cy={CENTER} r="13" className="pivot-outer" />
       <circle cx={CENTER} cy={CENTER} r="8" className="pivot-inner" />
