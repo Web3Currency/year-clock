@@ -21,11 +21,7 @@ body { min-height: 100vh; }
 .clock-face { fill: #fffefa; stroke: #c8c5be; stroke-width: 2; }
 .month-label { font-size: 27px; font-weight: 700; fill: #111; letter-spacing: -1px; }
 .month-tick { stroke: #111; stroke-width: 7; stroke-linecap: square; }
-.week-tick { stroke: #171717; stroke-width: 4; stroke-linecap: square; }
-.day-tick { stroke: #222; stroke-width: 2.2; stroke-linecap: square; }
 .month-hand { stroke: #171717; stroke-width: 17; stroke-linecap: round; }
-.week-hand { stroke: #262626; stroke-width: 8; stroke-linecap: round; }
-.day-hand { stroke: #c3261d; stroke-width: 3.5; stroke-linecap: round; }
 .pivot-outer { fill: #171717; }
 .pivot-inner { fill: #b7b7b4; stroke: #777; stroke-width: 1; }
 @media (max-width: 520px) {
