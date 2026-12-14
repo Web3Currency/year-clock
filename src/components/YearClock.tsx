@@ -21,23 +21,47 @@ export function YearClock({ date }: Props) {
   const position = dialPosition(reading.monthIndex);
   const monthHand = handPoint(position / 12, 150);
 
-  const monthMarks = useMemo(() => {
-    return Array.from({ length: 12 }, (_, month) => {
+  const dialMarks = useMemo(() => {
+    const marks = [];
+
+    for (let month = 0; month < 12; month++) {
       const monthPosition = dialPosition(month);
       const monthAngle = (monthPosition / 12) * 360 - 90;
-      const outer = polarPoint(CENTER, CENTER, RADIUS + 1, monthAngle);
-      const inner = polarPoint(CENTER, CENTER, RADIUS - 43, monthAngle);
-      return (
+      const monthOuter = polarPoint(CENTER, CENTER, RADIUS + 1, monthAngle);
+      const monthInner = polarPoint(CENTER, CENTER, RADIUS - 43, monthAngle);
+
+      marks.push(
         <line
           key={`month-${month}`}
-          x1={outer.x}
-          y1={outer.y}
-          x2={inner.x}
-          y2={inner.y}
+          x1={monthOuter.x}
+          y1={monthOuter.y}
+          x2={monthInner.x}
+          y2={monthInner.y}
           className="month-tick"
-        />
+        />,
       );
-    });
+
+      // Three evenly spaced subdivision marks create four equal intervals per month.
+      for (let division = 1; division <= 3; division++) {
+        const progress = (monthPosition + division / 4) / 12;
+        const angle = progress * 360 - 90;
+        const outer = polarPoint(CENTER, CENTER, RADIUS - 7, angle);
+        const inner = polarPoint(CENTER, CENTER, RADIUS - 24, angle);
+
+        marks.push(
+          <line
+            key={`division-${month}-${division}`}
+            x1={outer.x}
+            y1={outer.y}
+            x2={inner.x}
+            y2={inner.y}
+            className="division-tick"
+          />,
+        );
+      }
+    }
+
+    return marks;
   }, []);
 
   return (
@@ -49,7 +73,7 @@ export function YearClock({ date }: Props) {
     >
       <circle cx={CENTER} cy={CENTER} r={RADIUS + 24} className="clock-bezel" />
       <circle cx={CENTER} cy={CENTER} r={RADIUS + 5} className="clock-face" />
-      {monthMarks}
+      {dialMarks}
       {DIAL_MONTHS.map((month, index) => {
         const angle = (index / 12) * 360 - 90;
         const point = polarPoint(CENTER, CENTER, 204, angle);
