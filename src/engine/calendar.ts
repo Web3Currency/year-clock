@@ -33,9 +33,15 @@ export function getCalendarReading(date: Date): CalendarReading {
   const elapsedToday = (date.getHours() * 3600 + date.getMinutes() * 60 + date.getSeconds() + date.getMilliseconds() / 1000) / 86_400;
   const dayProgress = (dayOfMonth - 1 + elapsedToday) / daysInMonth;
   const monthProgress = (monthIndex + dayProgress) / 12;
-  const weekOfMonth = Math.floor((dayOfMonth - 1) / 7) + 1;
-  const dayOfWeekInMonth = ((dayOfMonth - 1) % 7) + 1;
-  const weekProgress = ((weekOfMonth - 1) + (dayOfWeekInMonth - 1 + elapsedToday) / 7) / Math.ceil(daysInMonth / 7);
+
+  // Four visual week divisions per month. The final division absorbs
+  // the remaining 1–3 days in 29-, 30-, and 31-day months.
+  const weekIndex = Math.min(Math.floor((dayOfMonth - 1) / 7), 3);
+  const daysInCurrentWeek = weekIndex === 3 ? daysInMonth - 21 : 7;
+  const dayIndexInWeek = dayOfMonth - 1 - weekIndex * 7;
+  const weekProgress = (weekIndex + (dayIndexInWeek + elapsedToday) / daysInCurrentWeek) / 4;
+  const weekOfMonth = weekIndex + 1;
+  const dayOfWeekInMonth = dayIndexInWeek + 1;
   const yearProgress = (dayOfYear - 1 + elapsedToday) / daysInYear;
 
   return {
